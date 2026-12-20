@@ -1,0 +1,183 @@
+/* Mystery Country (classes start with "pz-mc-"). Site tokens, light and dark. */
+.pz-mc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.pz-mc-wait { display: block; }
+.pz-mc-error { margin: 24px 0; text-align: center; color: var(--muted); }
+
+/* The guess box, under the clues: the newest clue just above it, the newest
+   guess just below. On a phone it scrolls to the top when tapped, so the list
+   has room above the keyboard. */
+.pz-mc-entry { display: flex; gap: 8px; align-items: stretch; margin-top: 12px; }
+.pz-mc-entry[hidden] { display: none; }
+.pz-mc-combo { position: relative; flex: 1; min-width: 0; }
+.pz-mc-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 17px/1.2 var(--body);
+}
+.pz-mc-input::placeholder { color: var(--muted); opacity: 0.85; }
+.pz-mc-input:focus { outline: none; border-color: var(--pz-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pz-accent) 25%, transparent); }
+.pz-mc-go { padding: 10px 18px; }
+.pz-mc-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 264px;
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.pz-mc-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.pz-mc-option:hover, .pz-mc-option[aria-selected="true"] { background: color-mix(in srgb, var(--pz-accent) 14%, var(--surface)); }
+.pz-mc-option[aria-selected="true"] { outline: 2px solid var(--pz-accent); outline-offset: -2px; }
+.pz-mc-option-en { font-weight: 600; color: var(--heading); }
+.pz-mc-option-hi, .pz-mc-option-via { color: var(--muted); font-size: 14px; }
+.pz-mc-option-via::before { content: "· "; }
+
+.pz-mc-status { margin: 8px 2px 0; min-height: 1.4em; color: var(--muted); font-size: 15px; }
+
+/* Clues. */
+.pz-mc-clues { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pz-mc-clue, .pz-mc-next {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.pz-mc-new { border-color: var(--pz-accent); background: color-mix(in srgb, var(--pz-accent) 8%, var(--surface)); }
+.pz-mc-clue-n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pz-accent) 18%, var(--surface));
+  color: var(--heading);
+  font: 600 14px/1 var(--display);
+}
+.pz-mc-clue-body { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.pz-mc-clue-label { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); }
+.pz-mc-clue-text { color: var(--heading); font-size: 16px; line-height: 1.35; }
+.pz-mc-next { border-style: dashed; color: var(--muted); font-size: 15px; align-items: center; background: transparent; }
+.pz-mc-next .pz-mc-clue-n { background: var(--surface-2); color: var(--muted); }
+
+/* Outlines: a silhouette in the accent colour. */
+.pz-mc-shape { margin: 4px 0 0; display: grid; place-items: center; min-height: 150px; }
+.pz-mc-shape svg { display: block; width: 100%; max-width: 220px; height: 170px; }
+.pz-mc-shape path { fill: var(--pz-accent); }
+.pz-mc-shape-wait { color: var(--muted); font-size: 14px; }
+
+/* Guesses and their feedback (icons and words, never colour alone). */
+.pz-mc-guesses { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pz-mc-guesses[hidden] { display: none; }
+.pz-mc-guess {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.pz-mc-guess-name { font-weight: 600; color: var(--heading); margin-right: auto; }
+.pz-mc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pz-mc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.pz-mc-chip-icon { font-weight: 700; }
+.pz-mc-yes { border-color: var(--ok); color: var(--ok); }
+.pz-mc-near { border-color: #b45309; color: #92400e; }
+.pz-mc-no { color: var(--muted); }
+.pz-mc-right { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
+@media (prefers-color-scheme: dark) {
+  .pz-mc-near { border-color: #fbbf24; color: #fcd34d; }
+}
+
+/* The answer's card. */
+.pz-mc-end:empty { display: none; }
+.pz-mc-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) 1fr;
+  gap: 8px 18px;
+  align-items: center;
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.pz-mc-answer .pz-mc-shape { min-height: 140px; margin: 0; }
+.pz-mc-answer .pz-mc-shape svg { height: 150px; }
+.pz-mc-kicker { margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.pz-mc-answer-name { margin: 2px 0 8px; font-size: 1.6rem; line-height: 1.15; }
+.pz-mc-answer-name span { display: block; margin-top: 2px; font-size: 1.1rem; font-weight: 500; color: var(--muted); }
+.pz-mc-facts { margin: 0; display: grid; gap: 3px; font-size: 15px; }
+.pz-mc-facts div { display: flex; gap: 8px; }
+.pz-mc-facts dt { flex: none; min-width: 7.2em; color: var(--muted); }
+.pz-mc-facts dd { margin: 0; color: var(--text); }
+.pz-mc-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 0; }
+.pz-mc-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+.pz-mc-yesterday { margin: 18px 0 0; padding: 0 2px; color: var(--muted); }
+.pz-mc-yesterday summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--text); }
+.pz-mc-yesterday p { margin: 0 0 8px; }
+
+/* The page's credit lines. */
+.pz-credits { padding-left: 1.2em; font-size: 14px; color: var(--muted); }
+.pz-credits li { margin: 4px 0; }
+
+@media (max-width: 520px) {
+  .pz-mc-answer { grid-template-columns: 1fr; text-align: left; }
+  .pz-mc-answer .pz-mc-shape { min-height: 120px; }
+  .pz-mc-answer .pz-mc-shape svg { height: 130px; }
+  .pz-mc-shape svg { height: 150px; }
+}
+@media (max-width: 360px) {
+  .pz-mc-go { padding: 10px 14px; }
+  .pz-mc-facts dt { min-width: 6.4em; }
+}
+
+/* The result heading takes focus from the script (tabindex -1): no ring on a heading. */

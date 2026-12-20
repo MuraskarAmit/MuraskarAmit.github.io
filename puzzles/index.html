@@ -1,0 +1,32 @@
+---
+title: "Daily puzzles: maths, geography, memory and speed"
+description: "Five free daily puzzles in your browser: reach a target number, guess the mystery country, higher or lower, grid recall and number hunt. New puzzles every day, no sign-up."
+permalink: /puzzles/
+main: puzzle
+ads: false
+---
+<link rel="stylesheet" href="/puzzles/kit/kit.css">
+<h1>Daily puzzles</h1>
+<p>Five short puzzles, new every day at midnight and the same for everyone, so you can compare with friends. Each takes a minute or two. Nothing to install and no sign-up: your streaks stay in this browser.</p>
+<div class="pz-more-grid pz-hub" data-puzzle-hub>
+  <a class="pz-more-item" href="/puzzles/target/" style="--pz-accent: var(--c-math)" data-id="target"><strong>Target</strong><span>Reach the number with + − × ÷</span></a>
+  <a class="pz-more-item" href="/puzzles/mystery-country/" style="--pz-accent: var(--c-geo)" data-id="mystery-country"><strong>Mystery Country</strong><span>Guess the country from its clues</span></a>
+  <a class="pz-more-item" href="/puzzles/higher-lower/" style="--pz-accent: var(--c-gk)" data-id="higher-lower"><strong>Higher or Lower</strong><span>Which country has more?</span></a>
+  <a class="pz-more-item" href="/puzzles/grid-recall/" style="--pz-accent: var(--c-memory)" data-id="grid-recall"><strong>Grid Recall</strong><span>Remember the squares that light up</span></a>
+  <a class="pz-more-item" href="/puzzles/number-hunt/" style="--pz-accent: var(--c-reasoning)" data-id="number-hunt"><strong>Number Hunt</strong><span>Tap 1 to 25 in order, fast</span></a>
+</div>
+<p class="pz-hub-countdown" data-countdown></p>
+<h2>Want more?</h2>
+<p>The <a href="/play/">full game</a> has 96 levels of maths, speed tricks, memory techniques, reasoning, everyday maths, general knowledge and map quizzes, with a world map and plants of the world to explore.</p>
+<script type="module">
+  import { PUZZLES, loadState, stats } from '/puzzles/kit/core.js';
+  import { countdown } from '/puzzles/kit/ui.js';
+  for (const card of document.querySelectorAll('[data-puzzle-hub] [data-id]')) {
+    const s = stats(loadState(card.dataset.id));
+    const line = card.querySelector('span');
+    if (s.doneToday) line.textContent = s.current > 1 ? `Done today ✓ · ${s.current}-day streak` : 'Done today ✓';
+    else if (s.current > 0) line.textContent = `${line.textContent} · keep your ${s.current}-day streak`;
+  }
+  const slot = document.querySelector('[data-countdown]');
+  if (slot && PUZZLES.every(({ id }) => stats(loadState(id)).doneToday)) slot.replaceWith(countdown({ label: 'All done for today. New puzzles in' }));
+</script>

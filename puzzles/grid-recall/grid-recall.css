@@ -1,0 +1,171 @@
+/* Grid Recall (grid-recall.js): the level bar, the board of squares, the
+   start and end cards. Site colour tokens, light and dark; kit.css first. */
+
+.pz-gr-play {
+  --pz-gr-w: min(100%, 360px);
+  --pz-gr-bad: #c2410c;
+}
+@media (prefers-color-scheme: dark) {
+  .pz-gr-play { --pz-gr-bad: #fb923c; }
+}
+.pz-gr-play[hidden], .pz-gr-overlay[hidden], .pz-gr-under[hidden] { display: none; }
+
+.pz-gr-bar, .pz-gr-msg, .pz-gr-timer, .pz-gr-stage, .pz-gr-under {
+  width: var(--pz-gr-w);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Level, squares, lives. */
+.pz-gr-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+}
+.pz-gr-where { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.pz-gr-level { font: 600 20px/1.2 var(--display); color: var(--heading); white-space: nowrap; }
+.pz-gr-count { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pz-gr-lives { display: inline-flex; gap: 2px; }
+.pz-gr-heart { display: inline-flex; color: var(--pz-accent); }
+.pz-gr-heart svg { fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.pz-gr-heart-lost { color: var(--muted); }
+.pz-gr-heart-lost svg { fill: none; }
+
+/* The phase ("Remember these squares") and the show-time bar. */
+.pz-gr-msg {
+  margin-top: 2px;
+  margin-bottom: 6px;
+  min-height: 1.65em;
+  text-align: center;
+  font-weight: 600;
+  color: var(--heading);
+}
+.pz-gr-timer {
+  height: 4px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--surface-2);
+}
+.pz-gr-timer span {
+  display: block;
+  height: 100%;
+  background: var(--pz-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* The board: square, the same size at every level; the squares shrink as it grows. */
+.pz-gr-stage { position: relative; }
+.pz-gr-board {
+  --n: 3;
+  --g: 10px;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--g);
+  aspect-ratio: 1 / 1;
+}
+.pz-gr-board[data-size="4"] { --g: 9px; }
+.pz-gr-board[data-size="5"] { --g: 8px; }
+.pz-gr-board[data-size="6"] { --g: 6px; }
+.pz-gr-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.pz-gr-board[data-size="5"] .pz-gr-cell, .pz-gr-board[data-size="6"] .pz-gr-cell { border-radius: 9px; }
+.pz-gr-cell[aria-disabled="true"] { cursor: default; }
+@media (hover: hover) {
+  .pz-gr-cell:not([aria-disabled="true"]):hover { border-color: var(--pz-accent); }
+}
+.pz-gr-cell:focus-visible { outline-offset: 2px; position: relative; z-index: 1; }
+.pz-gr-cell .ic { width: 54%; height: 54%; stroke-width: 3; }
+.pz-gr-lit, .pz-gr-found { border-color: var(--pz-accent); background: var(--pz-accent); }
+.pz-gr-lit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--pz-accent) 25%, transparent); }
+.pz-gr-missed {
+  border-style: dashed;
+  border-color: var(--pz-accent);
+  background: color-mix(in srgb, var(--pz-accent) 24%, var(--surface));
+}
+.pz-gr-wrong {
+  border-color: var(--pz-gr-bad);
+  background: color-mix(in srgb, var(--pz-gr-bad) 14%, var(--surface));
+  color: var(--pz-gr-bad);
+}
+.pz-gr-passed .pz-gr-found { animation: pz-pop 0.3s ease; }
+
+/* The cards over the board: Start, and the end of a practice run. */
+.pz-gr-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.pz-gr-card {
+  width: min(100%, 300px);
+  padding: 18px 16px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.pz-gr-card-title { margin: 0 0 4px; font-size: 1.35rem; }
+.pz-gr-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.pz-gr-card .pz-beat, .pz-gr-card .pz-gr-note { margin: 0 0 12px; color: var(--text); font-weight: 600; }
+.pz-gr-card .pz-btn-primary { min-width: 168px; }
+.pz-gr-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--brand-ink);
+  font: 600 15px/1.2 var(--body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pz-gr-link:hover { text-decoration-thickness: 2px; }
+.pz-gr-card .pz-gr-link { display: flex; margin: 4px auto 0; }
+.pz-gr-under { display: flex; justify-content: center; margin-top: 6px; }
+
+/* The daily result (kit's panel): Share and Practice side by side. */
+.pz-gr-actions { margin: 4px 0 6px; }
+.pz-gr-bests { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 12px; }
+
+.pz-gr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-gr-cell { transition: none; }
+  .pz-gr-passed .pz-gr-found { animation: none; }
+}
+@media (max-width: 340px) {
+  .pz-gr-board[data-size="6"] { --g: 5px; }
+  .pz-gr-board[data-size="5"] .pz-gr-cell, .pz-gr-board[data-size="6"] .pz-gr-cell { border-radius: 8px; }
+}

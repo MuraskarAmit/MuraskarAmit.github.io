@@ -1,6 +1,6 @@
 # Privacy Policy — Make Me Smarter
 
-_Effective date: 22 November 2026_
+_Effective date: 20 December 2026_
 
 Make Me Smarter ("the app") is developed by makemesmarter ("we"). This policy explains how the app handles your information.
 
@@ -9,11 +9,11 @@ Make Me Smarter ("the app") is developed by makemesmarter ("we"). This policy ex
 - Apart from the ads, and Google Analytics on the website (see **Analytics on the website**), the app does not collect, upload, sell or share your personal information. The Android app has no analytics or tracking.
 - **World geography** downloads a country's detailed map, and **Plants of the world** a plant's photo, from our website the first time you open it (a photo just before it is shown). These requests carry no account, advertising ID or other identifier (see **World geography maps** and **Plant photos**).
 - There is **no account or login** of ours, and your progress and notes stay **on your device**. If you choose **Save to Google Drive**, the app also keeps a copy in your own Google Drive, which we never see (see **Google Drive sync**).
-- You can also play in a web browser at https://makemesmarter.in/play/. The web version shows ads from Google AdSense, counts visits with Google Analytics, has no Supporter purchase, and keeps your progress and notes in your browser (see **Web version**).
+- You can also play in a web browser at https://makemesmarter.in/play/. The web version shows ads from Google AdSense, counts visits with Google Analytics, has no Supporter purchase, and keeps your progress and notes in your browser (see **Web version**). The website's **daily puzzles** keep your results in your browser too, and their pages don't show ads (see **Daily puzzles**).
 
 ## Information stored on your device
 The app saves three kinds of information on your device:
-- your quiz progress: levels, scores, streaks, achievements and statistics
+- your progress: levels, scores, streaks, achievements, statistics, today's goals, your goal for the week and your collections (the countries in your passport and the plants you've opened)
 - your settings, such as theme, sound and reminder time
 - your notes in **Retention Notes**: what you write, the photos and voice recordings you add, and when you reviewed them. They are kept in the app's own storage, which other apps cannot read (in the web version, in your browser's storage for this site).
 
@@ -66,7 +66,7 @@ A photo's download is like a map's: it asks only for the photo's file, with no a
 The photos stay on your device, as the maps do, and are not part of your device backup, **Export progress** or Google Drive sync. **Settings → Your data → Delete downloaded plant photos** deletes them; a photo then downloads again the next time it is shown.
 
 ## Sharing
-If you tap **Share** on a result, or **Share the app**, Android's share menu opens with a short message. You choose the app to send it with, and it goes only where you send it.
+If you tap **Share** on a result, or **Share the app**, Android's share menu opens with a short message, usually with a link to the game (in the web version, your browser's share menu opens, or the message is copied for you to paste). You choose the app to send it with, and it goes only where you send it.
 
 ## Feedback
 If you choose **Send feedback**, your email app opens with a message you can edit before sending. The message includes basic technical details (the app version, the Android version, the phone model and a recent error log) to help fix problems. You can remove these details before you send. Nothing is sent unless you send the email yourself. **Report a map problem**, in World geography, opens your email app the same way, with "Map problem" as the subject (and the country's name, when you report a country's map) and no technical details. **Report a photo problem**, on the plant photo credits, works the same way, with the photo's file name in the subject when you report one photo.
@@ -88,7 +88,7 @@ If you turn on the daily reminder, or the reminders for your notes, the app sche
 - The occasional "rate this app" card is Google Play's in-app review feature, covered by Google's privacy policy.
 - The optional one-time Supporter purchase is handled by Google Play; the app only keeps a note on your device that the purchase was made.
 - **Google AdSense** shows the ads in the web version, its ad code also loads on the website's other pages, and Google's consent message asks for consent where the law requires it (see **Ads in the web version**).
-- **Google Analytics** counts the website's visits, and which pages and games they open (see **Analytics on the website**), under Google's privacy policy.
+- **Google Analytics** counts the website's visits, and which pages, games and puzzles they open (see **Analytics on the website**), under Google's privacy policy.
 - **Google sign-in** and **Google Drive** keep your copy if you turn on Google Drive sync (see **Google Drive sync**), under Google's privacy policy.
 - **GitHub Pages**, run by GitHub, serves World geography's country maps and the plant photos (see **World geography maps** and **Plant photos**) and, in the web version, the website itself (see **Web version**), under GitHub's privacy statement.
 
@@ -102,10 +102,13 @@ You can also play Make Me Smarter in a web browser at https://makemesmarter.in/p
 - The pages, the fonts they use, World geography's country maps and the plant photos are served by GitHub Pages, which GitHub runs. Like any web host, GitHub receives your IP address and browser details when they load: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement. Apart from Google Analytics (see **Analytics on the website**), Google's ad code (see **Ads in the web version**), and Google's sign-in if you turn on Google Drive sync, the website loads nothing from anyone else.
 - **Share** uses your browser's share menu, or opens your email app if the browser has none. **Send feedback** includes the app version and a recent error log, but no device details.
 
+## Daily puzzles
+The website's daily puzzles, at https://makemesmarter.in/puzzles/, run in your browser. Your results, streaks and best scores, a puzzle you haven't finished and choices such as Number Hunt's digits are kept in your browser's storage for this site, where we cannot see them; clearing this site's data erases them. The web version of the game, in the same browser, reads them for its daily goals and its passport of countries; goals it marks done are saved with your game progress (and in your Google Drive copy if you use Save to Google Drive). **Share** puts your result and a link to the puzzle in your browser's share menu or copies it, without the answer. The puzzles' pages don't load Google's ad code and don't show ads. Google Analytics counts how the puzzles are used (see **Analytics on the website**).
+
 ## Ads in the web version
 The web version shows ads from Google AdSense: one on the results screen after a game, and on wide screens one beside some pages, such as Home. Ads never appear while you play, and not in your first few sessions. Until the first ad, the game loads no ad code from Google.
 
-The website's other pages, such as its home page, the game guides, the Vedic maths pages and the World geography pages, load Google's ad code whenever they open. At present, ads appear only in the game.
+The website's other pages, such as its home page, the game guides, the Vedic maths pages and the World geography pages, load Google's ad code whenever they open (the daily puzzles' pages don't). At present, ads appear only in the game.
 
 Wherever Google's ad code loads, Google receives your IP address (from which an approximate location can be worked out), technical details of your browser, and how you interact with the ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.
 
@@ -116,7 +119,7 @@ In the European Economic Area, the UK and Switzerland, Google's consent message 
 The ads never get your progress, answers or settings: those stay in your browser.
 
 ## Analytics on the website
-The website, makemesmarter.in, the web version of the game included, uses Google Analytics, a service from Google, to count its visits: how many people come, from which countries, how they found the site, and which pages, games and levels they open. This shows us what to improve. The Android app doesn't use it.
+The website, makemesmarter.in, the web version of the game included, uses Google Analytics, a service from Google, to count its visits: how many people come, from which countries, how they found the site, and which pages, games, levels and puzzles they open. This shows us what to improve. The Android app doesn't use it.
 
 When a page opens, and in the game at each new screen, Google Analytics receives:
 - the page's address (in the game, which screen it is, such as a level's code), its title, and the page you came from
@@ -124,8 +127,9 @@ When a page opens, and in the game at each new screen, Google Analytics receives
 - your IP address, from which Google Analytics works out an approximate location (country, region and city); it doesn't keep the IP address itself
 - a random number that tells a returning browser from a new one, kept in two cookies that Google Analytics sets for this site (their names start with _ga); they last two years from your last visit, unless you clear them
 - how long you stay, and a few things you do on the pages: reaching the end of a page, opening a link to another website, downloading a file
+- in the daily puzzles: which puzzle, and which day's puzzle, you open, start, finish or share; for a finished game, its score (such as 2 of 3, a level or a time), whether it counts as a win, and whether it was the day's puzzle or a practice or endless game
 
-It never gets your progress, answers, notes or settings, and nothing that names you, such as your name or email address. We see only totals in Google Analytics' reports. Google signals is off, and the data isn't used to personalise ads. Google Analytics keeps the data about single visits for 2 months; after that, only the totals remain.
+Apart from a daily puzzle's result, it never gets your progress, answers, notes or settings, and nothing that names you, such as your name or email address. We see only totals in Google Analytics' reports. Google signals is off, and the data isn't used to personalise ads. Google Analytics keeps the data about single visits for 2 months; after that, only the totals remain.
 
 In the European Economic Area, the UK and Switzerland, Google Analytics stores no cookies on your device unless you agree in Google's consent message; until then it counts the visit without them.
 

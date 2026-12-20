@@ -38,9 +38,19 @@
   <!-- Google AdSense's ad code, the snippet AdSense gives. Google asks for it
        on the site before a review. These pages show no ads: Auto ads stays
        off and they have no ad units (the app repository's docs/web.md
-       "Ads"). The game loads it itself, with its first ad. -->
+       "Ads"). The game loads it itself, with its first ad. Pages with
+       "ads: false" in their front matter (the daily puzzles: the user's
+       choice, 2026-12-20) don't load it at all. -->
+  {%- unless page.ads == false %}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3901973640140824"
        crossorigin="anonymous"></script>
+  {%- endunless %}
+  {%- if page.main == 'puzzle' %}
+  <!-- A daily puzzle (the app repository's puzzles/README.md): its kit,
+       fetched at once rather than after the puzzle's own script. -->
+  <link rel="modulepreload" href="/puzzles/kit/core.js">
+  <link rel="modulepreload" href="/puzzles/kit/ui.js">
+  {%- endif %}
   <!-- Link previews (WhatsApp, social sites) and search engines: see the
        app repository's docs/web.md "SEO". -->
   <meta property="og:type" content="website">
@@ -621,6 +631,64 @@
        Plants of the world picture shows (their licences ask for them). */
     .home-cards { padding: 24px 0 44px; }
     .home-play-link { margin: 22px 0 0; text-align: center; }
+    /* The home page's "Today's puzzles" strip, above the cards (the app
+       repository's tool/web/site_pages.dart _todayPuzzles). */
+    .today-puzzles { margin: 0 0 22px; }
+    .tp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+    .tp-head h2 { margin: 0; font-size: 1.25rem; }
+    .tp-day { margin-left: 8px; color: var(--muted); font: 600 15px/1.2 var(--body); }
+    .tp-all { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .tp-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .tp-item {
+      --tp: var(--brand);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .tp-item:hover { border-color: var(--tp); box-shadow: var(--shadow); transform: translateY(-1px); }
+    .tp-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--tp) 14%, var(--surface));
+      color: var(--tp);
+    }
+    .tp-text { min-width: 0; }
+    .tp-text strong { display: block; font-family: var(--display); font-weight: 600; color: var(--heading); line-height: 1.2; }
+    .tp-sub { display: block; color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .tp-done .tp-sub { color: var(--ok); font-weight: 600; }
+    @media (max-width: 1100px) {
+      .tp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      /* One row that scrolls sideways, the next puzzle peeking in. */
+      .tp-row {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin: 0 -16px;
+        padding: 2px 16px 8px;
+        scrollbar-width: none;
+      }
+      .tp-row::-webkit-scrollbar { display: none; }
+      .tp-item { flex: 0 0 68%; scroll-snap-align: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tp-item { transition: none; }
+      .tp-item:hover { transform: none; }
+    }
     .home-credits { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
     .home-credits a { color: inherit; }
     /* Two a row on every screen, low enough for a laptop or a phone to show
@@ -946,6 +1014,7 @@
       {%- unless page.url == '/' %}
       <nav class="nav" aria-label="Main">
         <a href="/games/"{% if page.url contains '/games/' %} aria-current="page"{% endif %}>Games</a>
+        <a href="/puzzles/"{% if page.url contains '/puzzles/' %} aria-current="page"{% endif %}>Puzzles</a>
         <a href="/geography/"{% if page.url contains '/geography/' %} aria-current="page"{% endif %}>Geography</a>
         <a href="/vedic-maths/"{% if page.url contains '/vedic-maths/' %} aria-current="page"{% endif %}>Vedic maths</a>
         <a href="/how-it-helps/"{% if page.url == '/how-it-helps/' %} aria-current="page"{% endif %}>How it helps</a>
@@ -955,7 +1024,7 @@
       <a class="btn btn-primary btn-sm header-play" href="/play/">Play</a>
     </div>
   </header>
-  <main id="content" class="{% if page.url == '/' %}home{% else %}page{% endif %}">
+  <main id="content" class="{% if page.url == '/' %}home{% elsif page.main == 'puzzle' %}page pz-page{% else %}page{% endif %}">
 {{ content }}
   </main>
   <footer class="site-footer">
@@ -972,6 +1041,7 @@
           <p class="footer-title">Play</p>
           <a href="/play/">Play now</a>
           <a href="/games/">Games</a>
+          <a href="/puzzles/">Daily puzzles</a>
           <a href="/geography/">Geography</a>
           <a href="/vedic-maths/">Vedic maths</a>
         </div>

@@ -1,0 +1,249 @@
+/* Make Me Smarter daily puzzles: shared styles. They use the site layout's
+   colour tokens (--surface, --rule, --brand…; light and dark), so a puzzle
+   page looks like the rest of the site. Classes start with "pz-".
+   Each puzzle sets its accent: [data-puzzle] { --pz-accent: var(--c-math); } */
+
+.pz {
+  --pz-accent: var(--brand);
+  --pz-gap: 10px;
+  --pz-radius: 14px;
+  position: relative;
+  max-width: 520px;
+  margin: 8px auto 0;
+  font-family: var(--body);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* The static placeholder before the script runs (and without JavaScript). */
+.pz:not(.pz-ready) .pz-loading { display: block; }
+.pz-loading { display: none; margin: 24px 0; text-align: center; color: var(--muted); }
+/* The one line under the page's h1 that says what to do. */
+.pz-lede { margin: 0 0 6px; color: var(--muted); }
+/* The page card (main.page.pz-page): less top space before the h1. */
+.pz-page > h1:first-of-type { margin-top: 12px; }
+
+.pz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.pz-day { margin: 0; font-weight: 600; color: var(--muted); font-size: 15px; }
+.pz-head-actions { display: flex; gap: 4px; align-items: center; }
+
+.pz-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pz-icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.pz-icon-btn:disabled { opacity: 0.4; cursor: default; background: transparent; }
+
+.pz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 16px/1.2 var(--display);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.pz-btn:hover { border-color: var(--pz-accent); }
+.pz-btn:active { transform: translateY(1px); }
+.pz-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.pz-btn-primary {
+  border-color: transparent;
+  background: var(--pz-accent);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+@media (prefers-color-scheme: dark) {
+  .pz-btn-primary { color: #0b1120; }
+}
+.pz-btn-primary:hover { border-color: transparent; box-shadow: var(--shadow); }
+.pz-btn-icon { display: inline-flex; }
+.pz-row { display: flex; flex-wrap: wrap; gap: var(--pz-gap); justify-content: center; margin: 14px 0; }
+
+/* Tiles: number tiles, grid cells, answer chips. */
+.pz-tile {
+  display: inline-grid;
+  place-items: center;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 6px 10px;
+  border: 2px solid var(--rule);
+  border-radius: var(--pz-radius);
+  background: var(--surface);
+  color: var(--heading);
+  font: 600 22px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.pz-tile:hover { border-color: var(--pz-accent); }
+.pz-tile[aria-pressed="true"], .pz-tile.pz-on {
+  border-color: var(--pz-accent);
+  background: color-mix(in srgb, var(--pz-accent) 16%, var(--surface));
+}
+.pz-tile.pz-good { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, var(--surface)); }
+.pz-tile.pz-bad { border-color: #c2410c; background: color-mix(in srgb, #c2410c 14%, var(--surface)); }
+.pz-tile:disabled, .pz-tile.pz-used { opacity: 0.35; cursor: default; }
+
+.pz-grid { display: grid; gap: 8px; margin: 12px auto; width: 100%; max-width: 420px; }
+
+/* The finished panel. */
+.pz-result {
+  margin: 18px 0 0;
+  padding: 18px 16px 8px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.pz-result-title { margin: 0 0 6px; font-size: 1.5rem; }
+/* Focused from script (tabindex -1) so screen readers read the result: no ring. */
+.pz-result-title:focus { outline: none; }
+.pz-result-line { margin: 2px 0; }
+.pz-grid-text { margin: 10px 0 14px; font-size: 22px; letter-spacing: 2px; line-height: 1.3; white-space: pre-line; }
+.pz-countdown { margin: 14px 0 4px; color: var(--muted); font-size: 15px; }
+.pz-countdown-value { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+/* A new day while the page is open: in the result, and as a line above the puzzle. */
+.pz-newday { color: var(--text); }
+.pz-newday-banner {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--brand);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.pz-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pz-beat { margin: 8px auto; padding: 8px 14px; border-radius: 12px; background: var(--brand-soft); display: inline-block; }
+
+.pz-more { margin: 22px 0 6px; text-align: left; }
+.pz-more h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.pz-more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.pz-more-item {
+  --pz-accent: var(--brand);
+  display: block;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--pz-accent);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.pz-more-item:hover { box-shadow: var(--shadow); }
+.pz-more-item strong { display: block; font-family: var(--display); font-weight: 600; color: var(--heading); }
+.pz-more-item span { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.pz-more-game { margin: 14px 0 0; font-size: 15px; }
+
+/* Modal dialogs (How to play, Stats). */
+.pz-modal {
+  /* openModal copies the puzzle's accent onto the dialog; this is the fallback. */
+  --pz-accent: var(--brand);
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+.pz-modal::backdrop { background: rgb(2 17 42 / 45%); }
+.pz-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8px 0 20px;
+}
+.pz-modal-head h2 { margin: 0; font-size: 1.25rem; }
+.pz-modal-body { padding: 4px 20px 20px; }
+.pz-modal-body p, .pz-modal-body li { font-size: 16px; }
+.pz-share-text { width: 100%; font: 15px/1.4 ui-monospace, monospace; }
+
+.pz-stats { text-align: center; }
+.pz-stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 14px; }
+.pz-stat strong { display: block; font: 600 26px/1.1 var(--display); color: var(--heading); }
+.pz-stat span { display: block; font-size: 13px; color: var(--muted); }
+.pz-dist { text-align: left; }
+.pz-dist h3 { margin: 6px 0 8px; font-size: 1rem; }
+.pz-dist-row { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; align-items: center; margin: 4px 0; font-size: 14px; }
+.pz-dist-label { color: var(--muted); text-align: right; }
+.pz-dist-track { display: block; }
+.pz-dist-bar {
+  display: block;
+  min-width: 1.6em;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+}
+.pz-dist-row.pz-hl .pz-dist-bar { background: var(--pz-accent); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  /* The dark theme's accents are light: dark text on them. */
+  .pz-dist-row.pz-hl .pz-dist-bar { color: #0b1120; }
+}
+.pz-stat-row.pz-stat-row-3 { grid-template-columns: repeat(3, 1fr); }
+
+.pz-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--heading);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+.pz-toast.pz-show { transform: translate(-50%, 0); opacity: 1; }
+
+/* The rules and worked example under the puzzle (text for readers and search). */
+.pz-rules { margin-top: 28px; }
+.pz-rules h2:first-child { margin-top: 0; }
+
+@keyframes pz-pop { 50% { transform: scale(1.08); } }
+@keyframes pz-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.pz-pop { animation: pz-pop 0.25s ease; }
+.pz-shake { animation: pz-shake 0.25s ease 2; }
+@media (prefers-reduced-motion: reduce) {
+  .pz-pop, .pz-shake { animation: none; }
+  .pz-tile, .pz-btn, .pz-toast { transition: none; }
+}
+@media (max-width: 380px) {
+  .pz-tile { min-width: 48px; min-height: 48px; font-size: 20px; }
+  .pz-stat strong { font-size: 22px; }
+}

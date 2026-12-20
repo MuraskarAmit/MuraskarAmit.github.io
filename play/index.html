@@ -111,6 +111,22 @@
         !/Firefox\//.test(navigator.userAgent)) {
       navigator.storage.persist();
     }
+    // Installing the game as an app (docs/web.md "Installing the game"):
+    // Chrome and Edge say it's possible with `beforeinstallprompt`, which
+    // can come before the game has started. It's kept here for the game's
+    // own Install buttons (lib/core/web/install_prompt_web.dart) instead of
+    // the browser's mini-infobar; `mms-install-change` tells the game.
+    window.mmsInstall = { prompt: null, installed: false };
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      window.mmsInstall.prompt = event;
+      window.dispatchEvent(new Event('mms-install-change'));
+    });
+    window.addEventListener('appinstalled', function () {
+      window.mmsInstall.prompt = null;
+      window.mmsInstall.installed = true;
+      window.dispatchEvent(new Event('mms-install-change'));
+    });
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

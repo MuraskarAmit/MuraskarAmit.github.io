@@ -1,0 +1,317 @@
+/* Target (puzzles/target): the board, on top of kit.css. Classes start with
+   "pz-tg-"; the accent is the page's --pz-accent (--c-math). */
+
+.pz-tg-play[hidden], .pz-tg-play [hidden] { display: none !important; }
+
+/* Today's three targets: Easy · Medium · Hard, the current one filled. */
+.pz-tg-levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.pz-tg-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  margin: 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 600 14px/1.2 var(--display);
+}
+.pz-tg-level[aria-current="step"] { background: var(--pz-accent); color: #fff; }
+.pz-tg-level.pz-tg-done { color: var(--text); }
+.pz-tg-level-mark { font-size: 13px; line-height: 1; }
+.pz-tg-level-mark:empty { display: none; }
+
+/* The number to make. */
+.pz-tg-goal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 66px;
+  padding: 6px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--pz-accent) 30%, var(--rule));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--pz-accent) 8%, var(--surface));
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.pz-tg-goal-icon { display: inline-flex; }
+.pz-tg-rings circle { fill: none; stroke: var(--pz-accent); stroke-width: 2.4; opacity: 0.5; }
+.pz-tg-rings .pz-tg-bull { fill: var(--pz-accent); stroke: none; opacity: 1; }
+.pz-tg-goal-label {
+  font: 600 14px/1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pz-tg-goal-num {
+  min-width: 2ch;
+  font: 600 46px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--pz-accent);
+}
+.pz-tg-goal.pz-tg-hit {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, var(--surface));
+}
+.pz-tg-hit .pz-tg-goal-num { color: var(--ok); }
+.pz-tg-hit .pz-tg-rings circle { stroke: var(--ok); }
+.pz-tg-hit .pz-tg-rings .pz-tg-bull { fill: var(--ok); }
+
+/* The tiles: one slot per starting tile, so tiles keep their places (and keys). */
+.pz-tg-tiles {
+  --n: 6;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 84px));
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.pz-tile.pz-tg-tile {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  min-height: 0;
+  padding: 0 2px;
+  font-size: 22px;
+  white-space: nowrap;
+}
+.pz-tile.pz-tg-tile[data-len="3"] { font-size: 20px; }
+.pz-tile.pz-tg-tile[data-len="4"] { font-size: 17px; }
+.pz-tile.pz-tg-tile[data-len="5"] { font-size: 14px; }
+.pz-tile.pz-tg-tile[data-len="6"], .pz-tile.pz-tg-tile[data-len="7"], .pz-tile.pz-tg-tile[data-len="8"] { font-size: 12px; }
+.pz-tile.pz-tg-made {
+  border-color: color-mix(in srgb, var(--pz-accent) 45%, var(--rule));
+  background: color-mix(in srgb, var(--pz-accent) 7%, var(--surface));
+}
+.pz-tile.pz-tg-tile[aria-pressed="true"] {
+  border-color: var(--pz-accent);
+  background: color-mix(in srgb, var(--pz-accent) 18%, var(--surface));
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--pz-accent) 70%, transparent);
+  transform: translateY(-3px);
+}
+.pz-tile.pz-tg-tile.pz-good { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, var(--surface)); }
+.pz-tile.pz-tg-tile.pz-tg-empty {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  opacity: 0.6;
+}
+.pz-tg-key {
+  display: none;
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font: 600 10px/1 var(--body);
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pz-tg-key { display: block; }
+  .pz-tg-empty .pz-tg-key { display: none; }
+}
+/* The help dialog's line about keys: only where there is a keyboard and mouse. */
+@media (hover: none) {
+  .pz-tg-keys { display: none; }
+}
+
+/* + − × ÷: dimmed until a tile is picked. */
+.pz-tg-ops {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+.pz-tg-op {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 50px;
+  padding: 0 0 3px;
+  border: 2px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: var(--heading);
+  font: 500 30px/1 var(--display);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.pz-tg-op:hover { border-color: var(--pz-accent); }
+.pz-tg-op.pz-tg-idle { opacity: 0.5; }
+.pz-tg-op[aria-pressed="true"] { border-color: var(--pz-accent); background: var(--pz-accent); color: #fff; opacity: 1; }
+
+/* The hint's tiles and operation glow (the status line says it too). */
+.pz-tile.pz-tg-tile.pz-tg-hinted, .pz-tg-op.pz-tg-hinted {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sun) 45%, transparent);
+  opacity: 1;
+}
+
+/* One line of news: what to do next, why a step isn't allowed, a hint. */
+.pz-tg-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 6px;
+  min-height: 2.8em;
+  margin: 8px 0 2px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+}
+.pz-tg-status.pz-tg-err { color: #c2410c; }
+.pz-tg-status.pz-tg-win { color: var(--ok); font: 600 18px/1.3 var(--display); }
+.pz-tg-status.pz-tg-hint { color: var(--text); font-weight: 600; }
+.pz-tg-inline {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 15px/1 var(--display);
+  cursor: pointer;
+}
+
+/* Steps as chips: "25 × 4 = 100". */
+.pz-tg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-tg-chips li {
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 500 15px/1.6 var(--display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pz-tg-steps { min-height: 30px; margin: 2px 0 12px; }
+.pz-tg-chips li.pz-tg-steps-empty { background: none; color: var(--muted); font: 14px/1.7 var(--body); }
+
+/* Undo · Reset · Hint · Show me. */
+.pz-tg-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.pz-tg-act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 1.5px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 13px/1.15 var(--display);
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+.pz-tg-act:hover:not(:disabled) { border-color: var(--pz-accent); color: var(--heading); }
+.pz-tg-act:disabled { opacity: 0.45; cursor: default; }
+.pz-tg-act-icon { display: inline-flex; color: var(--pz-accent); }
+.pz-tg-act-icon svg { width: 20px; height: 20px; }
+.pz-tg-next-row { display: flex; justify-content: center; }
+.pz-tg-next { min-width: min(260px, 100%); }
+.pz-tg-confirm { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin: 18px 0 0; }
+
+/* Focus rings keep each control's own corners (the site rounds them to 8 px). */
+.pz-tile.pz-tg-tile:focus-visible { border-radius: var(--pz-radius); }
+.pz-tg-op:focus-visible { border-radius: 16px; }
+.pz-tg-act:focus-visible { border-radius: 14px; }
+.pz-tg-level { border-radius: 999px; }
+
+/* The finished day: a shortest way for each target. Yesterday's targets. */
+.pz-tg-ways { margin: 18px 0 4px; text-align: left; }
+.pz-tg-ways h3 { margin: 0 0 10px; font-size: 1.05rem; text-align: center; }
+.pz-tg-way-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pz-tg-way {
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.pz-tg-way-head { margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
+.pz-tg-way-head strong { font-family: var(--display); font-weight: 600; color: var(--heading); }
+.pz-tg-way-tiles { color: var(--muted); }
+.pz-tg-way-mark { margin-right: 6px; }
+.pz-tg-way .pz-tg-chips { justify-content: flex-start; }
+.pz-tg-way .pz-tg-chips li { font-size: 14px; }
+.pz-tg-yday { margin: 20px 0 0; padding: 4px 0 0; border-top: 1px solid var(--rule); }
+.pz-tg-yday summary {
+  padding: 10px 0;
+  font: 600 16px/1.4 var(--display);
+  color: var(--heading);
+  cursor: pointer;
+}
+.pz-tg-yday-note { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+
+/* Motion. */
+@keyframes pz-tg-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pz-tg-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 50%, transparent); }
+  to { box-shadow: 0 0 0 16px transparent; }
+}
+@keyframes pz-tg-nudge { 35% { transform: translateY(-4px); } 70% { transform: translateY(1px); } }
+.pz-tg-enter { animation: pz-tg-in 0.3s ease; }
+.pz-tg-ring { animation: pz-tg-ring 0.7s ease-out; }
+.pz-tg-nudge { animation: pz-tg-nudge 0.35s ease; }
+
+.pz-modal-body .pz-tg-stats-note { margin: -6px 0 12px; color: var(--muted); font-size: 14px; }
+
+@media (prefers-color-scheme: dark) {
+  .pz-tg-level[aria-current="step"], .pz-tg-op[aria-pressed="true"] { color: #0b1120; }
+  .pz-tg-status.pz-tg-err { color: #fdba74; }
+}
+
+@media (min-width: 600px) {
+  .pz-tg-goal { min-height: 76px; }
+  .pz-tg-goal-num { font-size: 54px; }
+  .pz-tg-tiles { gap: 10px; }
+  .pz-tile.pz-tg-tile { height: 64px; font-size: 26px; }
+  .pz-tile.pz-tg-tile[data-len="3"] { font-size: 25px; }
+  .pz-tile.pz-tg-tile[data-len="4"] { font-size: 22px; }
+  .pz-tile.pz-tg-tile[data-len="5"] { font-size: 18px; }
+  .pz-tile.pz-tg-tile[data-len="6"], .pz-tile.pz-tg-tile[data-len="7"], .pz-tile.pz-tg-tile[data-len="8"] { font-size: 15px; }
+  .pz-tg-op { width: 72px; height: 54px; }
+  .pz-tg-act { min-height: 56px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .pz-tg-tiles { gap: 6px; }
+  .pz-tg-ops { gap: 8px; }
+}
+@media (max-width: 340px) {
+  .pz-tg-tiles { gap: 4px; }
+  .pz-tg-op { width: 60px; }
+  .pz-tg-goal-num { font-size: 40px; }
+  .pz-tg-level { font-size: 13px; }
+  .pz-tg-act { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pz-tg-enter, .pz-tg-ring, .pz-tg-nudge { animation: none; }
+  .pz-tg-goal, .pz-tg-op, .pz-tg-act { transition: none; }
+  .pz-tile.pz-tg-tile[aria-pressed="true"] { transform: none; }
+}
